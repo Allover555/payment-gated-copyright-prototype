@@ -1,0 +1,9 @@
+test_id,description,status,observed_result
+AT01,login audit target excludes the submitted password,passed,"stored target was username=creator"
+UT01,SHA-256 is deterministic for the same byte stream,passed,"equal 64-character hexadecimal digests"
+UT02,SHA-256 differs for two byte streams with a one-character change,passed,"digests were different"
+UT03,duplicate-upload hash equality predicate,passed,"equal digests for identical payloads"
+UT04,pHash stability for the same synthetic image,passed,"identical pHash values"
+UT05,pHash for a lightly modified fixed-seed synthetic image,passed,"Hamming distance 0; similarity 100%"
+UT06,pHash for different fixed-seed gradient and noise images,passed,"Hamming distance 30; similarity 53%"
+UT07,pHash Hamming distance symmetry,passed,"d(a,b) equaled d(b,a)"

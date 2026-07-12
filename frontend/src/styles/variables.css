@@ -1,0 +1,88 @@
+/* 版权墨语设计系统 - 参考 Stripe / Linear / Ant Design */
+:root {
+  /* 主色：深墨蓝 - 区块链 / 技术 / 专业 */
+  --primary-color: #1a1f36;
+  --primary-light: #2d3458;
+  --primary-dark: #0f1224;
+
+  /* 强调色：翡翠绿 - 象征"确权"和"价值" */
+  --accent-color: #00b894;
+  --accent-light: #26d0a8;
+  --accent-dark: #00956d;
+
+  /* 语义色 - 克制低饱和 */
+  --success-color: #00b894;
+  --warning-color: #f59e0b;
+  --danger-color: #e11d48;
+  --info-color: #3b82f6;
+
+  /* 中性色 - GitHub Primer 调子 */
+  --text-primary: #1a1f36;
+  --text-secondary: #4f566b;
+  --text-tertiary: #8898aa;
+  --text-disabled: #c1c9d2;
+
+  --border-color: #d8e0eb;
+  --border-light: #e8eef5;
+  --divider: #ebeef2;
+
+  /* 背景 */
+  --bg-page: #f1f4f9;
+  --bg-card: #ffffff;
+  --bg-hover: #f7f9fc;
+  --bg-sider: #1a1f36;
+
+  /* 阴影 - 极轻克制 */
+  --shadow-xs: 0 1px 2px rgba(60, 66, 87, 0.08);
+  --shadow-sm: 0 2px 4px rgba(60, 66, 87, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 8px rgba(60, 66, 87, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px rgba(60, 66, 87, 0.12), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 16px 40px rgba(60, 66, 87, 0.16);
+
+  /* 圆角 - 偏方正专业 */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* 过渡 */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 动画曲线 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== 全局入场动画工具类 ===== */
+@keyframes g-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes g-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes g-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 通用 hover 提升 */
+.hover-lift {
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}

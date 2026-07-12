@@ -1,0 +1,80 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: copyright-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/copyright_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: ${REDIS_DATABASE:0}
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.copyright.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: ${JWT_SECRET:replace-with-base64-encoded-32-byte-secret}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+ipfs:
+  api-url: ${IPFS_API_URL:http://127.0.0.1:5001}
+  backup-urls: ${IPFS_BACKUP_URLS:}
+  auto-pin: true
+
+fisco:
+  group-id: ${FISCO_GROUP_ID:1}
+  mode: ${FISCO_MODE:webase}
+  webase-front-url: ${WEBASE_FRONT_URL:http://127.0.0.1:5002/WeBASE-Front}
+  user-address: ${FISCO_USER_ADDRESS:}
+  contracts:
+    copyright-registry: ${CONTRACT_COPYRIGHT_REGISTRY:}
+    license-manager: ${CONTRACT_LICENSE_MANAGER:}
+    transfer-manager: ${CONTRACT_TRANSFER_MANAGER:}
+    version-record: ${CONTRACT_VERSION_RECORD:}
+  sdk:
+    cert-path: ${FISCO_CERT_PATH:./conf}
+    peers:
+      - ${FISCO_PEER:127.0.0.1:20200}
+
+file:
+  upload-dir: ${FILE_UPLOAD_DIR:./uploads}
+  max-image-size: 20971520
+  max-audio-size: 52428800
+  max-video-size: 209715200
+
+alipay:
+  app-id: ${ALIPAY_APP_ID:}
+  merchant-private-key: ${ALIPAY_MERCHANT_PRIVATE_KEY:}
+  alipay-public-key: ${ALIPAY_PUBLIC_KEY:}
+  gateway-url: ${ALIPAY_GATEWAY_URL:https://openapi-sandbox.dl.alipaydev.com/gateway.do}
+  notify-url: ${ALIPAY_NOTIFY_URL:http://localhost:8088/api/pay/notify}
+  return-url: ${ALIPAY_RETURN_URL:http://localhost:5173/pay/return}
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    com.copyright: debug

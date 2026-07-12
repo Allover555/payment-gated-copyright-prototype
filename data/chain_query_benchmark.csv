@@ -1,0 +1,4 @@
+run_id,timestamp,method,transport,concurrency,total_requests,successful_requests,failed_requests,total_time_ms,throughput_requests_per_second,mean_ms,min_ms,max_ms,p50_ms,p95_ms,p99_ms
+run_1,2026-05-24T18:03:46+08:00,CopyrightRegistry.getCount,WeBASE-Front HTTP,5,30,30,0,11945,2.51,1049.1,303,2062,956,2053,2062
+run_2,2026-06-03T15:54:25+08:00,CopyrightRegistry.getCount,WeBASE-Front HTTP,5,30,30,0,7628,3.93,693.7,338,1001,712,982,1001
+run_3,2026-06-03T16:00:55+08:00,CopyrightRegistry.getCount,WeBASE-Front HTTP,5,30,30,0,10717,2.80,972.2,293,3529,825,1722,3529

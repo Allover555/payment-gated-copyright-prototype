@@ -1,0 +1,5 @@
+﻿role,passed,warning,skipped,total
+creator,30,2,2,34
+consumer,7,0,2,9
+administrator,6,0,0,6
+total,43,2,4,49

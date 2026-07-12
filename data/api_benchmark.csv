@@ -1,0 +1,17 @@
+endpoint,concurrency,total_requests,successful_requests,failed_requests,total_time_ms,qps,mean_ms,p50_ms,p95_ms,p99_ms
+login,1,30,30,0,12980,2.31,234.2,233,253,256
+login,5,30,30,0,5391,5.56,267.0,274,295,295
+login,20,30,30,0,4335,6.92,285.9,285,323,324
+public_work_list,1,30,30,0,10681,2.81,165.4,160,197,210
+public_work_list,5,30,30,0,4855,6.18,182.1,184,205,206
+public_work_list,20,30,30,0,4102,7.31,206.1,200,269,321
+my_work_list,1,30,30,0,10518,2.85,163.3,162,182,193
+my_work_list,5,30,30,0,4775,6.28,184.8,184,229,240
+my_work_list,20,30,30,0,3933,7.63,194.9,195,219,220
+dashboard_statistics,1,30,30,0,10691,2.81,167.9,166,189,207
+dashboard_statistics,5,30,30,0,5006,5.99,197.5,199,223,228
+dashboard_statistics,20,30,30,0,4146,7.24,216.4,219,248,250
+administrator_user_list,1,30,30,0,10349,2.90,161.7,160,177,192
+administrator_user_list,5,30,30,0,5028,5.97,193.6,198,220,227
+administrator_user_list,20,30,30,0,4242,7.07,214.1,216,246,255
+

@@ -1,0 +1,50 @@
+﻿case_id,role,area,description,status,note
+C01,creator,登录流程,正确账号密码登录,passed,
+C02,creator,登录流程,错误密码登录提示,passed,request.ts 拦截器已弹 ElMessage
+C03,creator,登录流程,空字段提交拦截,passed,
+C04,creator,登录流程,登录后跳转 Dashboard,passed,
+C05,creator,登录流程,顶部显示用户名+角色,passed,创作者小张/创作者
+C06,creator,仪表盘,统计卡片数据正确（作品数/已确权/授权/转让）,passed,4/4/0/0
+C07,creator,仪表盘,收入概览数据正确,passed,¥0 + 侵权举报 4
+C08,creator,仪表盘,趋势图切换 7/14/30 天,passed,API 正常切换
+C09,creator,仪表盘,作品类型分布饼图,passed,图片 100%
+C10,creator,上传存证（核心功能）,上传图片 → 填写标题/描述 → 提交 → 链上存证成功,passed,IPFS+链上均成功
+C11,creator,上传存证（核心功能）,"上传后""我的作品""列表出现新作品",passed,"状态""已确权"""
+C12,creator,上传存证（核心功能）,重复文件上传被拦截（哈希重复）,skipped,未测试（需同文件二次上传）
+C13,creator,上传存证（核心功能）,不填标题提交校验拦截,passed,前端校验生效
+C14,creator,上传存证（核心功能）,设置授权价格,passed,¥99.99
+C15,creator,我的作品,作品列表正确展示,passed,4个作品卡片
+C16,creator,我的作品,作品详情页（哈希/IPFS CID/交易哈希/区块号）,passed,链上数据完整
+C17,creator,我的作品,下载存证证书,passed,PDF 正常下载
+C18,creator,授权管理,暂无授权时空状态展示,passed,
+C19,creator,授权管理,有授权后列表展示,passed,使用者申请后可见
+C20,creator,侵权检测,上传可疑文件 → 哈希比对 → 匹配到已确权作品,passed,匹配 100%
+C21,creator,侵权检测,上传不相关文件 → 未匹配,passed,
+C22,creator,侵权检测,pHash 图片相似度检测,skipped,未单独测试
+C23,creator,侵权检测,举报记录列表展示,passed,8 条记录
+C24,creator,网页取证,输入URL → 开始取证 → 截图+源码+哈希上链,passed,链上成功
+C25,creator,网页取证,取证记录列表展示,warning,需手动刷新才能看到新记录（见 B05）
+C26,creator,DID 身份,刷新获取 DID 信息,passed,did:weid:1:...0004，修复 B04 后正常
+C27,creator,DID 身份,签发版权凭证（VC）,passed,CopyrightCredential + RsaSignature2018
+C28,creator,DID 身份,验证凭证,passed,凭证验证通过
+C29,creator,版权转让,选择作品+受让人+价格 → 发起转让,passed,作品#4→UID#5，¥500
+C30,creator,版权转让,转让记录展示,passed,7 条记录，含待支付/已取消
+C31,creator,作品市场,作品列表展示,passed,4 个卡片，含价格/类型/状态
+C32,creator,作品市场,按类型筛选（图片/音频/视频）,passed,音频筛选正确返回空
+C33,creator,作品市场,搜索作品,warning,搜索框未接入后端（见 B06）
+C34,creator,作品市场,作品详情,passed,
+U01,consumer,登录,登录 → 跳转探索页,passed,使用者专属 explore 页
+U02,consumer,登录,导航栏只显示使用者菜单,passed,探索/作品广场/我的授权
+U03,consumer,作品市场,浏览作品市场,passed,"4 个作品，含""获取授权""按钮"
+U04,consumer,作品市场,查看作品详情,passed,显示链上信息+授权购买区
+U05,consumer,作品市场,申请免费授权,passed,作品#3 免费授权直接生效
+U06,consumer,作品市场,申请付费授权 → 支付宝跳转,passed,跳转支付宝沙盒，¥99.99
+U07,consumer,我的授权,授权列表展示,passed,作品#3 生效中，作品#4 已撤销（未支付）
+U08,consumer,版权转让（买方视角）,收到转让通知 / 待支付,skipped,使用者端无独立转让入口
+U09,consumer,版权转让（买方视角）,支付转让（支付宝沙箱）,skipped,需从创作者端发起后测试
+A01,administrator,administration,登录管理后台,passed,仪表盘：用户5/作品4/待审核0/侵权8
+A02,administrator,administration,用户管理,passed,5个用户，含角色/DID/状态/禁用操作
+A03,administrator,administration,作品审核,passed,4个作品，均已确权，可下架
+A04,administrator,administration,授权管理,passed,4条授权记录（1生效+3撤销）
+A05,administrator,administration,转让管理,passed,7条转让记录
+A06,administrator,administration,侵权处理,passed,8条举报，含匹配结果+受理操作
